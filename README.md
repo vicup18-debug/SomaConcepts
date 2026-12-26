@@ -18,6 +18,7 @@ The company website for Soma Concepts, built with [Astro](https://astro.build) a
 - **Phone, email, socials, client count, services, process and testimonials:** `src/data/site.ts`. Every page reads from this file, so change a fact once there.
 - **Live domain:** `site` in `astro.config.mjs` and the sitemap line in `public/robots.txt`.
 - **Colours, fonts and spacing:** `src/styles/global.css`.
+- **Christmas snow:** `src/components/Snow.astro` (falling snow and the on/off button) and `src/components/SnowCap.astro` (the drift on the call-to-action panel). It switches itself on from 1 December to 6 January and off again after, so nothing needs changing. Add `?snow=on` to any page address to preview it out of season. To remove it for good, delete `<Snow />` from `src/layouts/Base.astro` and `<SnowCap />` from `src/components/CtaBand.astro`.
 - **Logo files:** `public/brand/`. Use the official files only; don't redraw or retype the logo.
 - **Team photos and product logos:** `src/assets/`. Astro resizes and compresses them at build time, so full-size originals are fine.
 

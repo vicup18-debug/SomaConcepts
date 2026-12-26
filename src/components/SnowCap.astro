@@ -1,0 +1,36 @@
+---
+// A drift of snow that sits along the top edge of a panel, with a few snowballs on top.
+// The panel's wrapper must be position: relative. Shown only in the snow season (see Snow.astro).
+interface Props { balls?: boolean }
+const { balls = true } = Astro.props;
+---
+<div class="snow-cap" aria-hidden="true">
+  <svg class="drift" viewBox="0 0 1000 30" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="drift-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset="1" stop-color="#D3E3F8" />
+      </linearGradient>
+    </defs>
+    <path fill="url(#drift-fill)" d="M0 30 C 8 30, 12 22, 34 17 C 70 9, 100 8, 130 12 S 210 24, 270 14 S 370 2, 440 12 S 540 26, 610 14 S 710 4, 780 13 S 880 24, 930 13 C 955 8, 975 12, 984 20 C 990 26, 994 30, 1000 30 Z" />
+  </svg>
+  {balls && (
+    <>
+      <span class="ball b1"></span>
+      <span class="ball b2"></span>
+      <span class="ball b3"></span>
+    </>
+  )}
+</div>
+
+<style>
+  .snow-cap { position: absolute; left: 20px; right: 20px; top: -9px; height: 26px; z-index: 3; pointer-events: none; filter: drop-shadow(0 2px 6px rgba(120, 170, 255, 0.28)); }
+  .drift { width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 55%, transparent 100%); }
+  .ball { position: absolute; bottom: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #EAF2FD 55%, #BFD3EE 100%); }
+  .b1 { right: 5%; width: 38px; height: 38px; }
+  .b2 { right: calc(5% + 40px); width: 30px; height: 30px; bottom: 11px; }
+  .b3 { right: calc(5% + 72px); width: 22px; height: 22px; bottom: 10px; }
+  @media (max-width: 600px) {
+    .b1 { width: 28px; height: 28px; } .b2 { width: 22px; height: 22px; right: calc(5% + 30px); } .b3 { width: 16px; height: 16px; right: calc(5% + 54px); }
+  }
+</style>
