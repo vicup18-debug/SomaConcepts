@@ -1,0 +1,22 @@
+---
+// A Christmas hat for the "soma." logo. Place it next to the logo <img>, inside a
+// wrapper that is position: relative and exactly the size of the image.
+// It draws in the logo's own coordinates, so it lands on the "a" at any size.
+// Shown only while the Christmas snow is on (see Snow.astro for the dates).
+interface Props { height?: number }
+const { height = 118.4 } = Astro.props;
+---
+<svg class="logo-hat" viewBox={`4.40 -114.40 573.00 ${height}`} aria-hidden="true" focusable="false">
+  <g transform="translate(476 -108) rotate(12)" stroke="#050F22" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">
+    <path fill="#E5383B" d="M-40 -16 C-42 -62 -6 -92 34 -88 C58 -85 74 -68 74 -46 C62 -60 46 -48 40 -16 Z" />
+    <rect fill="#F3F7FF" x="-48" y="-20" width="96" height="22" rx="11" />
+    <circle fill="#F3F7FF" cx="74" cy="-42" r="12" />
+  </g>
+</svg>
+
+<style is:global>
+  .logo-hat { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  html.snow-season:not(.snow-off) .logo-hat { display: block; animation: hat-on 700ms cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes hat-on { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { html.snow-season:not(.snow-off) .logo-hat { animation: none; } }
+</style>
